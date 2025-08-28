@@ -1,0 +1,291 @@
+@page
+@model CrystalGrowthNotebook.Pages.CGNotes.CreateModel
+@{
+    ViewData["Title"] = "ノート追加";
+}
+
+<h2>ノート追加</h2>
+<form method="post" onsubmit="prepareFormSubmission()">
+    <button type="submit">追加</button>
+    <a asp-page="/CGNotes">戻る</a>
+    <table>
+        <tr><th>装置名</th><td>
+            <select id="MachineNameSelect" asp-for="CGNote.MachineName" onchange="toggleCulletLotInput('MachineName')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.MachineNameOptions)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="MachineNameInput" name="CGNote.MachineName" style="display:none;" />
+        </td></tr>
+        <tr><th>添加元素</th><td>
+            <select id="DopantsSelect" asp-for="CGNote.Dopants" onchange="toggleCulletLotInput('Dopants')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.DopantsOptions)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="DopantsInput" name="CGNote.Dopants" style="display:none;" />
+        </td></tr>
+        <tr><th>添加量</th><td><input asp-for="CGNote.DopantAmount" type="number" step="any" style="text-align:right;" /></td></tr>
+        <tr><th>添加濃度</th><td><input asp-for="CGNote.ppm" type="number" style="text-align:right;" /></td></tr>
+        <tr><th>結晶ロット</th><td><input asp-for="CGNote.CrystalLot" /></td></tr>
+        <tr><th>担当者</th><td>
+            <select id="OperatorSelect" asp-for="CGNote.Operator" onchange="toggleCulletLotInput('Operator')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.OperatorOptions)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="OperatorInput" name="CGNote.Operator" style="display:none;" />
+        </td></tr>
+        <tr><th>ペレット投入量</th><td><input asp-for="CGNote.PelletFeed" type="number" style="text-align:right;" /></td></tr>
+        <tr><th>ペレットロット①</th><td>
+            <select id="PelletLot1Select" asp-for="CGNote.PelletLot1" onchange="toggleCulletLotInput('PelletLot1')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.PelletLot1Options)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="PelletLot1Input" name="CGNote.PelletLot1" style="display:none;" />
+        </td></tr>
+        <tr><th>ペレットロット②</th><td>
+            <select id="PelletLot2Select" asp-for="CGNote.PelletLot2" onchange="toggleCulletLotInput('PelletLot2')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.PelletLot2Options)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="PelletLot2Input" name="CGNote.PelletLot2" style="display:none;" />
+        </td></tr>
+        <tr><th>ペレットロット③</th><td>
+            <select id="PelletLot3Select" asp-for="CGNote.PelletLot3" onchange="toggleCulletLotInput('PelletLot3')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.PelletLot3Options)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="PelletLot3Input" name="CGNote.PelletLot3" style="display:none;" />
+        </td></tr>
+        <tr><th>カレット投入量</th><td><input asp-for="CGNote.CulletFeed" type="number" style="text-align:right;" /></td></tr>
+        <tr><th>カレットロット①</th><td>
+            <select id="CulletLot1Select" asp-for="CGNote.CulletLot1" onchange="toggleCulletLotInput('CulletLot1')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.CulletLot1Options)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="CulletLot1Input" name="CGNote.CulletLot1" style="display:none;" />
+        </td></tr>
+        <tr><th>カレットロット②</th><td>
+            <select id="CulletLot2Select" asp-for="CGNote.CulletLot2" onchange="toggleCulletLotInput('CulletLot2')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.CulletLot2Options)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="CulletLot2Input" name="CGNote.CulletLot2" style="display:none;" />
+        </td></tr>
+        <tr><th>カレットロット③</th><td>
+            <select id="CulletLot3Select" asp-for="CGNote.CulletLot3" onchange="toggleCulletLotInput('CulletLot3')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.CulletLot3Options)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="CulletLot3Input" name="CGNote.CulletLot3" style="display:none;" />
+        </td></tr>
+        <tr><th>坩堝番号</th><td>
+            <select id="CrucibleNameSelect" asp-for="CGNote.CrucibleName" onchange="toggleCulletLotInput('CrucibleName')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.CrucibleNameOptions)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="CrucibleNameInput" name="CGNote.CrucibleName" style="display:none;" />
+        </td></tr>
+        <tr><th>坩堝使用回数</th><td><input asp-for="CGNote.CrucibleCount" type="number" style="text-align:right;" /></td></tr>
+        <tr><th>引上げ時間（⊿ｔ）</th><td><input asp-for="CGNote.DeltaT" type="number" style="text-align:right;" /></td></tr>
+        <tr><th>坩堝内カオウール</th><td>
+            <select id="InsideInsulationCompositionSelect" asp-for="CGNote.InsideInsulationComposition" onchange="toggleCulletLotInput('InsideInsulationComposition')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.InsideInsulationCompositionOptions)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="InsideInsulationCompositionInput" name="CGNote.InsideInsulationComposition" style="display:none;" />
+        </td></tr>
+        <tr><th>坩堝底カオウール</th><td>
+            <select id="BottomInsulationCompositionSelect" asp-for="CGNote.BottomInsulationComposition" onchange="toggleCulletLotInput('BottomInsulationComposition')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.BottomInsulationCompositionOptions)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="BottomInsulationCompositionInput" name="CGNote.BottomInsulationComposition" style="display:none;" />
+        </td></tr>
+        <tr><th>炉組条件①</th><td>
+            <select id="FurnaceCondition1Select" asp-for="CGNote.FurnaceCondition1" onchange="toggleCulletLotInput('FurnaceCondition1')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.FurnaceCondition1Options)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="FurnaceCondition1Input" name="CGNote.FurnaceCondition1" style="display:none;" />
+        </td></tr>
+        <tr><th>炉組条件②</th><td>
+            <select id="FurnaceCondition2Select" asp-for="CGNote.FurnaceCondition2" onchange="toggleCulletLotInput('FurnaceCondition2')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.FurnaceCondition2Options)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="FurnaceCondition2Input" name="CGNote.FurnaceCondition2" style="display:none;" />
+        </td></tr>
+        <tr><th>CrystalGrowthDate</th><td><input asp-for="CGNote.CrystalGrowthDate" type="date" style="text-align:right;" /></td></tr>
+        <tr><th>リング高さ</th><td>
+            <select id="RingHeightPositionSelect" asp-for="CGNote.RingHeightPosition" onchange="toggleCulletLotInput('RingHeightPosition')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.RingHeightPositionOptions)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="RingHeightPositionInput" name="CGNote.RingHeightPosition" style="display:none;" />
+        </td></tr>
+        <tr><th>ジルコニア円板</th><td>
+            <select id="UsingDiskSelect" asp-for="CGNote.UsingDisk" onchange="toggleCulletLotInput('UsingDisk')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.UsingDiskOptions)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="UsingDiskInput" name="CGNote.UsingDisk" style="display:none;" />
+        </td></tr>
+        <tr><th>育成開始時刻</th><td><input asp-for="CGNote.GrowthStartTime" type="time" style="text-align:right;" /></td></tr>
+        <tr><th>肩育成終了時刻</th><td><input asp-for="CGNote.ShoulderEndTime" type="time" style="text-align:right;" /></td></tr>
+        <tr><th>ネッキング時電源出力</th><td><input asp-for="CGNote.NeckingVoltage" type="number" step="any" style="text-align:right;" /></td></tr>
+        <tr><th>育成時電源出力</th><td><input asp-for="CGNote.GrowthVoltage" type="number" step="any" style="text-align:right;" /></td></tr>
+        <tr><th>シード位置</th><td><input asp-for="CGNote.SeedHeightPosition" type="number" step="any" style="text-align:right;" /></td></tr>
+        <tr><th>初期引上げ速度</th><td><input asp-for="CGNote.StartPullingSpeed" type="number" step="any" style="text-align:right;" /></td></tr>
+        <tr><th>肩育成引上げ速度</th><td><input asp-for="CGNote.ShoulderEndPullingSpeed" type="number" step="any" style="text-align:right;" /></td></tr>
+        <tr><th>直胴部引上げ速度</th><td><input asp-for="CGNote.LastPullingSpeed" type="number" step="any" style="text-align:right;" /></td></tr>
+        <tr><th>初期シード回転数</th><td><input asp-for="CGNote.FirstRotationalSpeed" type="number" step="any" style="text-align:right;" /></td></tr>
+        <tr><th>肩育シード成回転数</th><td><input asp-for="CGNote.ShoulderEndRotationalSpeed" type="number" step="any" style="text-align:right;" /></td></tr>
+        <tr><th>直胴部シード回転数</th><td><input asp-for="CGNote.LastRotationalSpeed" type="number" step="any" style="text-align:right;" /></td></tr>
+        <tr><th>ワークコイル重心位置</th><td>
+            <select id="GravityCenterWCSelect" asp-for="CGNote.GravityCenterWC" onchange="toggleCulletLotInput('GravityCenterWC')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.GravityCenterWCOptions)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="GravityCenterWCInput" name="CGNote.GravityCenterWC" style="display:none;" />
+        </td></tr>
+        <tr><th>育成時ワークコイル位置</th><td>
+            <select id="HeightPositionWCSelect" asp-for="CGNote.HeightPositionWC" onchange="toggleCulletLotInput('HeightPositionWC')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.HeightPositionWCOptions)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="HeightPositionWCInput" name="CGNote.HeightPositionWC" style="display:none;" />
+        </td></tr>
+        <tr><th>結晶ヘッド径</th><td><input asp-for="CGNote.HeadDiameter" type="number" style="text-align:right;" /></td></tr>
+        <tr><th>結晶テール径</th><td><input asp-for="CGNote.TailDiameter" type="number" style="text-align:right;" /></td></tr>
+        <tr><th>電源出力電圧</th><td><input asp-for="CGNote.OutputVoltage" type="number" style="text-align:right;" /></td></tr>
+        <tr><th>電源出力電流</th><td><input asp-for="CGNote.OutputCurrent" type="number" style="text-align:right;" /></td></tr>
+        <tr><th>液面高さ</th><td>
+            <select id="LiquidLevelSelect" asp-for="CGNote.LiquidLevel" onchange="toggleCulletLotInput('LiquidLevel')">
+                <option value="">選択してください</option>
+                @foreach (var option in Model.LiquidLevelOptions)
+                {
+                    <option value="@option">@option</option>
+                }
+                <option value="other">その他（直接入力）</option>
+            </select>
+            <input type="text" id="LiquidLevelInput" name="CGNote.LiquidLevel" style="display:none;" />
+        </td></tr>
+        <tr><th>備考</th><td><input asp-for="CGNote.Remarks" /></td></tr>
+    </table>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+<script>
+function toggleCulletLotInput(field) {
+    var select = document.getElementById(field + 'Select');
+    var input = document.getElementById(field + 'Input');
+    if (select.value === 'other') {
+        input.style.display = '';
+        input.value = '';
+        // テキストボックスにname属性を設定し、selectのname属性を削除
+        input.name = 'CGNote.' + field;
+        select.removeAttribute('name');
+    } else {
+        input.style.display = 'none';
+        input.value = select.value;
+        // selectにname属性を設定し、テキストボックスのname属性を削除
+        select.name = 'CGNote.' + field;
+        input.removeAttribute('name');
+    }
+}
+
+function prepareFormSubmission() {
+    // フォーム送信前に、表示されているテキストボックスの値をselectの値に設定
+    var fields = ['MachineName', 'Dopants', 'Operator', 'PelletLot1', 'PelletLot2', 'PelletLot3', 
+                  'CulletLot1', 'CulletLot2', 'CulletLot3', 'CrucibleName', 'InsideInsulationComposition', 
+                  'BottomInsulationComposition', 'FurnaceCondition1', 'FurnaceCondition2', 'RingHeightPosition', 
+                  'UsingDisk', 'GravityCenterWC', 'HeightPositionWC', 'LiquidLevel'];
+    
+    fields.forEach(function(field) {
+        var select = document.getElementById(field + 'Select');
+        var input = document.getElementById(field + 'Input');
+        
+        if (select && input && select.value === 'other' && input.style.display !== 'none') {
+            // テキストボックスに値が入力されている場合、selectの値を更新
+            if (input.value && input.value.trim() !== '') {
+                select.value = input.value;
+            }
+        }
+    });
+    
+    return true; // フォーム送信を続行
+}
+</script>
