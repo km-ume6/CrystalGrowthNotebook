@@ -10,5 +10,11 @@ namespace CrystalGrowthNotebook.Data
         }
 
         public DbSet<CGNote> CGNotes { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<CGNote>()
+                .HasIndex(x => new { x.MachineName, x.CrystalGrowthDate });
+        }
     }
 }

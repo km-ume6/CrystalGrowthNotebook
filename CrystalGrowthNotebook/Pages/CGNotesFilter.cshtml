@@ -1,0 +1,37 @@
+@page
+@model CrystalGrowthNotebook.Pages.CGNotesFilterModel
+
+<h2>ノート絞込検索</h2>
+<form method="get">
+    <label>担当者: <input name="Operator" value="@Model.Operator" /></label>
+    <label>装置名: <input name="MachineName" value="@Model.MachineName" /></label>
+    <label>結晶育成日: <input name="CrystalGrowthDate" type="date" value="@Model.CrystalGrowthDateString" /></label>
+    <button type="submit">検索</button>
+    <button type="button" onclick="location.href='@Url.Page("/CGNotesFilter")'">クリア</button>
+    <a asp-page="/CGNotes" style="margin-left:1em;">戻る</a>
+</form>
+<br />
+
+@if (!Model.HasSearched)
+{
+    <div>検索条件を入力してください</div>
+}
+else if (Model.CGNoteList.Count == 0)
+{
+    <div>該当データがありません</div>
+}
+else
+{
+    <table>
+        <tr><th>担当者</th><th>装置名</th><th>結晶育成日</th><th>操作</th></tr>
+        @foreach (var item in Model.CGNoteList)
+        {
+            <tr>
+                <td>@item.Operator</td>
+                <td>@item.MachineName</td>
+                <td>@item.CrystalGrowthDate?.ToShortDateString()</td>
+                <td><a asp-page="/CGNotes/Edit" asp-route-id="@item.CGNoteId">編集</a></td>
+            </tr>
+        }
+    </table>
+}

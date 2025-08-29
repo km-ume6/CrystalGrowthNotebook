@@ -1,8 +1,17 @@
 ﻿@page
 @model CrystalGrowthNotebook.Pages.CGNotesModel
-ノート 一覧
+@{
+    ViewData["Title"] = "ノート 一覧";
+}
+
+ノート 一覧（装置毎の最新データが表示されます）
 @* CGNote 一覧（行列入れ替え） *@
-<p><a asp-page="/CGNotes/Create">新規追加</a></p>
+<p><a asp-page="/CGNotes/Create">新規追加</a>　<a asp-page="/CGNotesFilter">絞込検索</a></p>
+
+<form method="post" style="display:none;" id="deleteForm">
+    @Html.AntiForgeryToken()
+</form>
+
 @if (Model.CGNoteList.Count == 0)
 {
     <div style="text-align:center;">データがありません</div>
@@ -16,17 +25,18 @@ else
         {
             <td style="border-right:1px solid #888;">
                 <a asp-page="/CGNotes/Edit" asp-route-id="@item.CGNoteId">編集</a>
-                <a asp-page="/CGNotes/Delete" asp-route-id="@item.CGNoteId" style="color:red;">削除</a>
+                <a href="#" style="color:red;" onclick="confirmDelete(@item.CGNoteId)">削除</a>
             </td>
         }
     </tr>
-    <tr><th>ID</th>@foreach (var item in Model.CGNoteList){<td style="text-align:right;">@item.CGNoteId</td>}</tr>
+    @* <tr><th>ID</th>@foreach (var item in Model.CGNoteList){<td style="text-align:right;">@item.CGNoteId</td>}</tr> *@
+    <tr><th>結晶育成日</th>@foreach (var item in Model.CGNoteList){<td style="text-align:right;">@(item.CrystalGrowthDate?.ToShortDateString())</td>}</tr>
+    <tr><th>担当者</th>@foreach (var item in Model.CGNoteList){<td>@item.Operator</td>}</tr>
     <tr><th>装置名</th>@foreach (var item in Model.CGNoteList){<td>@item.MachineName</td>}</tr>
     <tr><th>添加元素</th>@foreach (var item in Model.CGNoteList){<td>@item.Dopants</td>}</tr>
     <tr><th>添加量</th>@foreach (var item in Model.CGNoteList){<td style="text-align:right;">@item.DopantAmount</td>}</tr>
     <tr><th>添加濃度</th>@foreach (var item in Model.CGNoteList){<td style="text-align:right;">@item.ppm</td>}</tr>
     <tr><th>結晶ロット</th>@foreach (var item in Model.CGNoteList){<td>@item.CrystalLot</td>}</tr>
-    <tr><th>担当者</th>@foreach (var item in Model.CGNoteList){<td>@item.Operator</td>}</tr>
     <tr><th>ペレット投入量</th>@foreach (var item in Model.CGNoteList){<td style="text-align:right;">@item.PelletFeed</td>}</tr>
     <tr><th>ペレットロット①</th>@foreach (var item in Model.CGNoteList){<td>@item.PelletLot1</td>}</tr>
     <tr><th>ペレットロット②</th>@foreach (var item in Model.CGNoteList){<td>@item.PelletLot2</td>}</tr>
@@ -42,7 +52,6 @@ else
     <tr><th>坩堝底カオウール</th>@foreach (var item in Model.CGNoteList){<td>@item.BottomInsulationComposition</td>}</tr>
     <tr><th>炉組条件①</th>@foreach (var item in Model.CGNoteList){<td>@item.FurnaceCondition1</td>}</tr>
     <tr><th>炉組条件②</th>@foreach (var item in Model.CGNoteList){<td>@item.FurnaceCondition2</td>}</tr>
-    <tr><th>製造日</th>@foreach (var item in Model.CGNoteList){<td style="text-align:right;">@(item.CrystalGrowthDate?.ToShortDateString())</td>}</tr>
     <tr><th>リング高さ</th>@foreach (var item in Model.CGNoteList){<td>@item.RingHeightPosition</td>}</tr>
     <tr><th>ジルコニア円板</th>@foreach (var item in Model.CGNoteList){<td>@item.UsingDisk</td>}</tr>
     <tr><th>育成開始時刻</th>@foreach (var item in Model.CGNoteList){<td style="text-align:right;">@(item.GrowthStartTime?.ToString(@"hh\:mm"))</td>}</tr>
@@ -54,7 +63,7 @@ else
     <tr><th>肩育成引上げ速度</th>@foreach (var item in Model.CGNoteList){<td style="text-align:right;">@item.ShoulderEndPullingSpeed</td>}</tr>
     <tr><th>直胴部引上げ速度</th>@foreach (var item in Model.CGNoteList){<td style="text-align:right;">@item.LastPullingSpeed</td>}</tr>
     <tr><th>初期シード回転数</th>@foreach (var item in Model.CGNoteList){<td style="text-align:right;">@item.FirstRotationalSpeed</td>}</tr>
-    <tr><th>肩育シード成回転数</th>@foreach (var item in Model.CGNoteList){<td style="text-align:right;">@item.ShoulderEndRotationalSpeed</td>}</tr>
+    <tr><th>肩育成シード成回転数</th>@foreach (var item in Model.CGNoteList){<td style="text-align:right;">@item.ShoulderEndRotationalSpeed</td>}</tr>
     <tr><th>直胴部シード回転数</th>@foreach (var item in Model.CGNoteList){<td style="text-align:right;">@item.LastRotationalSpeed</td>}</tr>
     <tr><th>ワークコイル重心位置</th>@foreach (var item in Model.CGNoteList){<td>@item.GravityCenterWC</td>}</tr>
     <tr><th>育成時ワークコイル位置</th>@foreach (var item in Model.CGNoteList){<td>@item.HeightPositionWC</td>}</tr>
@@ -65,4 +74,35 @@ else
     <tr><th>液面高さ</th>@foreach (var item in Model.CGNoteList){<td>@item.LiquidLevel</td>}</tr>
     <tr><th>備考</th>@foreach (var item in Model.CGNoteList){<td>@item.Remarks</td>}</tr>
 </table>
+}
+
+@section Scripts {
+<script>
+function confirmDelete(id) {
+    console.log('削除処理開始: ID=' + id);
+    if (confirm('本当に削除しますか？')) {
+        var form = document.createElement('form');
+        form.method = 'post';
+        form.action = window.location.pathname + '?handler=Delete&id=' + id;
+        
+        // CSRFトークンの追加
+        var hiddenForm = document.getElementById('deleteForm');
+        var token = hiddenForm.querySelector('input[name="__RequestVerificationToken"]');
+        if (token) {
+            var tokenInput = document.createElement('input');
+            tokenInput.type = 'hidden';
+            tokenInput.name = '__RequestVerificationToken';
+            tokenInput.value = token.value;
+            form.appendChild(tokenInput);
+            console.log('CSRFトークン追加済み');
+        } else {
+            console.log('CSRFトークンが見つかりません');
+        }
+        
+        console.log('フォーム送信先: ' + form.action);
+        document.body.appendChild(form);
+        form.submit();
+    }
+}
+</script>
 }

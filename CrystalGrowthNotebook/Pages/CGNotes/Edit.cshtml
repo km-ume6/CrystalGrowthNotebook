@@ -7,10 +7,27 @@
 <h2>ノート編集</h2>
 <form method="post" onsubmit="prepareFormSubmission()">
     <button type="submit">保存</button>
-    <a asp-page="/CGNotes">戻る</a>
+    <a asp-page="/CGNotes">戻る</a><br /><br />
     <input type="hidden" asp-for="CGNote.CGNoteId" />
     <table>
-        <tr><th>装置名</th><td>
+        <tr><th>結晶育成日</th><td><input asp-for="CGNote.CrystalGrowthDate" type="date" style="text-align:right;" /></td></tr>
+        <tr>
+            <th>担当者</th>
+            <td>
+                <select id="OperatorSelect" asp-for="CGNote.Operator" onchange="toggleCulletLotInput('Operator')">
+                    <option value="">選択してください</option>
+                    @foreach (var option in Model.OperatorOptions)
+                    {
+                        <option value="@option">@option</option>
+                    }
+                    <option value="other">その他（直接入力）</option>
+                </select>
+                <input type="text" id="OperatorInput" name="CGNote.Operator" style="display:none;" />
+            </td>
+        </tr>
+        <tr>
+            <th>装置名</th>
+            <td>
             <select id="MachineNameSelect" asp-for="CGNote.MachineName" onchange="toggleCulletLotInput('MachineName')">
                 <option value="">選択してください</option>
                 @foreach (var option in Model.MachineNameOptions)
@@ -35,17 +52,6 @@
         <tr><th>添加量</th><td><input asp-for="CGNote.DopantAmount" type="number" step="any" style="text-align:right;" /></td></tr>
         <tr><th>添加濃度</th><td><input asp-for="CGNote.ppm" type="number" style="text-align:right;" /></td></tr>
         <tr><th>結晶ロット</th><td><input asp-for="CGNote.CrystalLot" /></td></tr>
-        <tr><th>担当者</th><td>
-            <select id="OperatorSelect" asp-for="CGNote.Operator" onchange="toggleCulletLotInput('Operator')">
-                <option value="">選択してください</option>
-                @foreach (var option in Model.OperatorOptions)
-                {
-                    <option value="@option">@option</option>
-                }
-                <option value="other">その他（直接入力）</option>
-            </select>
-            <input type="text" id="OperatorInput" name="CGNote.Operator" style="display:none;" />
-        </td></tr>
         <tr><th>ペレット投入量</th><td><input asp-for="CGNote.PelletFeed" type="number" style="text-align:right;" /></td></tr>
         <tr><th>ペレットロット①</th><td>
             <select id="PelletLot1Select" asp-for="CGNote.PelletLot1" onchange="toggleCulletLotInput('PelletLot1')">
@@ -202,7 +208,7 @@
         <tr><th>肩育成引上げ速度</th><td><input asp-for="CGNote.ShoulderEndPullingSpeed" type="number" step="any" style="text-align:right;" /></td></tr>
         <tr><th>直胴部引上げ速度</th><td><input asp-for="CGNote.LastPullingSpeed" type="number" step="any" style="text-align:right;" /></td></tr>
         <tr><th>初期シード回転数</th><td><input asp-for="CGNote.FirstRotationalSpeed" type="number" step="any" style="text-align:right;" /></td></tr>
-        <tr><th>肩育シード成回転数</th><td><input asp-for="CGNote.ShoulderEndRotationalSpeed" type="number" step="any" style="text-align:right;" /></td></tr>
+        <tr><th>肩育成シード成回転数</th><td><input asp-for="CGNote.ShoulderEndRotationalSpeed" type="number" step="any" style="text-align:right;" /></td></tr>
         <tr><th>直胴部シード回転数</th><td><input asp-for="CGNote.LastRotationalSpeed" type="number" step="any" style="text-align:right;" /></td></tr>
         <tr><th>ワークコイル重心位置</th><td>
             <select id="GravityCenterWCSelect" asp-for="CGNote.GravityCenterWC" onchange="toggleCulletLotInput('GravityCenterWC')">

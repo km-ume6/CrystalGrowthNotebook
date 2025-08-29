@@ -4,13 +4,14 @@ namespace CrystalGrowthNotebook.Models
 {
     public class CGNote
     {
-        public int CGNoteId { get; set; }
+        [Key] public int CGNoteId { get; set; }
+        public DateTime? CrystalGrowthDate { get; set; } = null;
+        [StringLength(8)] public string? Operator { get; set; } = null;
         [StringLength(8)] public string? MachineName { get; set; } = null;
         [StringLength(8)] public string? Dopants { get; set; } = null;
         public float? DopantAmount { get; set; } = null;
         public int? ppm { get; set; } = null;
         [StringLength(24)] public string? CrystalLot { get; set; } = null;
-        [StringLength(8)] public string? Operator { get; set; } = null;
         public int? PelletFeed { get; set; } = null;
         [StringLength(8)] public string? PelletLot1 { get; set; } = null;
         [StringLength(8)] public string? PelletLot2 { get; set; } = null;
@@ -23,11 +24,10 @@ namespace CrystalGrowthNotebook.Models
         public int? CrucibleCount { get; set; } = null;
         public int? DeltaT { get; set; } = null;
         [StringLength(8)] public string? InsideInsulationComposition { get; set; } = null;
+        [StringLength(8)] public string? BottomInsulationComposition { get; set; } = null;
         [StringLength(16)] public string? FurnaceCondition1 { get; set; } = null;
         [StringLength(16)] public string? FurnaceCondition2 { get; set; } = null;
-        public DateTime? CrystalGrowthDate { get; set; } = null;
         [StringLength(16)] public string? RingHeightPosition { get; set; } = null;
-        [StringLength(8)] public string? BottomInsulationComposition { get; set; } = null;
         [StringLength(16)] public string? UsingDisk { get; set; } = null;
         public TimeSpan? GrowthStartTime { get; set; } = null;
         public TimeSpan? ShoulderEndTime { get; set; } = null;

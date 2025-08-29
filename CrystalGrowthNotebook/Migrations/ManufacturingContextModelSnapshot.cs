@@ -182,6 +182,8 @@ namespace CrystalGrowthNotebook.Migrations
 
                     b.HasKey("CGNoteId");
 
+                    b.HasIndex("MachineName", "CrystalGrowthDate");
+
                     b.ToTable("CGNotes");
                 });
 #pragma warning restore 612, 618
